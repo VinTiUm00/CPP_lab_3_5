@@ -1,0 +1,3 @@
+C:/Users/egor6/ProjectC/Prog_sem_3/lab_5/build/CMakeFiles/physics.dir
+C:/Users/egor6/ProjectC/Prog_sem_3/lab_5/build/CMakeFiles/edit_cache.dir
+C:/Users/egor6/ProjectC/Prog_sem_3/lab_5/build/CMakeFiles/rebuild_cache.dir
