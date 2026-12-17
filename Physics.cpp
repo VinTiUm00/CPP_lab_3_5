@@ -17,10 +17,10 @@ void Physics::update(std::vector<Ball>& balls, std::vector<Dust>& all_dust, cons
         move(balls);
         collideWithBox(balls);
         collideBalls(balls, all_dust);
-    }
 
-    for (Dust dust : all_dust) {
-        dust.updateVelocity(time(NULL));
+        for (Dust& dust : all_dust) {
+            dust.update(timePerTick);
+        }
     }
 }
 
@@ -93,10 +93,9 @@ void Physics::processCollision(Ball& a, Ball& b,
     b.setVelocity(Velocity(bV + normal * p * b.getMass()));
 
     // Создаем частицы
-    int amount = 10;
-    float time_life = 2.0;
-    int time_start = time(NULL);
+    int amount = 5;
+    float time_life = 1.0;
     Point point((a.getCenter() + b.getCenter()) / 2.0);
-    Dust dust(amount, point, time_start, time_life);
+    Dust dust(amount, point, time_life);
     all_dust.push_back(dust);
 }

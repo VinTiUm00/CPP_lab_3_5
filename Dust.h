@@ -6,15 +6,17 @@
 
 class Dust {
 public:
-    Dust(int d_amount, Point& point, time_t d_time_start, double time_life);
+    Dust(int d_amount, Point& point, double time_life);
     Dust(){};
-    void updateVelocity(int time);
+    void update(double timePerTick);
+    void updateVelocity();
+    void updatePosition(double timePerTick);
     int getAmount();
     void drawBalls(Painter& painter);
 private:
     int amount;
     std::vector<Ball> balls;
     double time_end;
-    double time_start;
+    double c_time;
     void createDust(Point& point);
 };

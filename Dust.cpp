@@ -2,10 +2,10 @@
 #include <random>
 #include <ctime>
 
-Dust::Dust(int d_amount, Point& point, time_t d_time_start, double time_life) {
+Dust::Dust(int d_amount, Point& point, double time_life) {
+    c_time = 0.0;
+    time_end = c_time + time_life;
     amount = d_amount;
-    time_start = d_time_start;
-    time_end = d_time_start + time_life;
     createDust(point);
 }
 
@@ -19,24 +19,38 @@ void Dust::createDust(Point& point){
 }
 
 void Dust::drawBalls(Painter& painter){
-    for (Ball ball : balls){
+    for (const Ball& ball : balls){
         ball.draw(painter);
     }
 }
 
-void Dust::updateVelocity(int c_time){
-    for (Ball ball : balls){
-        if (c_time >= time_end){
-            amount = 0;
-            balls = std::vector<Ball>(0);
-            return;
-        }
+void Dust::update(double timePerTick){
+    if (c_time >= time_end){
+        amount = 0;
+        balls = std::vector<Ball>(0);
+        return;
+    }
 
+    c_time += timePerTick;
+    updateVelocity();
+    updatePosition(timePerTick);
+}
+
+void Dust::updateVelocity(){
+    for (Ball& ball : balls){
         Velocity ball_velocity = ball.getVelocity();
-        float new_speed = ball_velocity.getAbs() * (c_time / time_end);
+        float new_speed = ball_velocity.getAbs() * 0.999;
         Velocity new_velocity(new_speed, ball_velocity.getAngle());
 
         ball.setVelocity(new_velocity);
+    }
+}
+
+void Dust::updatePosition(double timePerTick){
+    for (Ball& ball : balls) {
+        Point newPos =
+            ball.getCenter() + ball.getVelocity().vector() * timePerTick;
+        ball.setCenter(newPos);
     }
 }
 
