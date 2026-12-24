@@ -122,3 +122,7 @@ void World::update(double time) {
 
     physics.update(balls, all_dust, ticks);
 }
+
+void World::clearDust() {
+    all_dust.clear();
+}

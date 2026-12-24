@@ -21,4 +21,5 @@ class Application {
     View view;
     std::chrono::system_clock::time_point time;
     double totalTime{};
+    bool dustCleared = false;
 };

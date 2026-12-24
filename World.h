@@ -10,6 +10,7 @@ class World {
     World(const std::string& worldFilePath);
     void show(Painter& painter) const;
     void update(double time);
+    void clearDust();
 
   private:
     // Границы мира заданы углами прямоугольника

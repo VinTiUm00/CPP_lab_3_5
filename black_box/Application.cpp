@@ -3,6 +3,7 @@
 #include <SFML/Window/Event.hpp>
 #include <chrono>
 #include <map>
+#include <future>
 
 Application::Application(const char* name)
     : window{{1280u, 960u},
@@ -44,6 +45,14 @@ void Application::updateWorld(World& world) {
 
     if (totalTime < 10.) {
         world.update(delta);
+    }
+    else if (!dustCleared) {
+        dustCleared = true;
+        // асинхронно убираем все частицы после конца симуляции
+        auto cleanup = std::async(std::launch::async, [&world]() {
+            world.clearDust();
+        });
+        cleanup.wait(); // ждём до drawWorld
     }
 }
 
